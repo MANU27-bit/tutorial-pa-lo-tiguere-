@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crea Tu Primera Página Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0e0e14;
+      --card: #16161f;
+      --accent: #f0c040;
+      --accent2: #e06060;
+      --text: #e8e8f0;
+      --muted: #7878a0;
+      --border: #2a2a3a;
+      --success: #50d090;
+      --step-w: 820px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      position: relative;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse at center, rgba(240,192,64,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(240,192,64,.12);
+      border: 1px solid rgba(240,192,64,.35);
+      color: var(--accent);
+      font-family: 'Syne', sans-serif;
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    header h1 span { color: var(--accent); }
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── PROGRESS BAR ── */
+    .progress-wrap {
+      max-width: var(--step-w);
+      margin: 0 auto 40px;
+      padding: 0 20px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .progress-meta span:last-child { color: var(--accent); font-weight: 600; }
+    .progress-bar-track {
+      height: 4px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #f07840);
+      border-radius: 99px;
+      transition: width .5s ease;
+    }
+
+    /* ── STEP DOTS ── */
+    .step-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+      padding: 0 20px;
+    }
+    .dot {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-family: 'Syne', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all .25s;
+      flex-shrink: 0;
+    }
+    .dot.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #000;
+    }
+    .dot.done {
+      border-color: var(--success);
+      background: transparent;
+      color: var(--success);
+    }
+    .dot:hover:not(.active) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── STEP CARD ── */
+    .step-stage {
+      max-width: var(--step-w);
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+    .step-card {
+      display: none;
+      animation: fadeUp .45s ease forwards;
+    }
+    .step-card.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-inner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    /* step header stripe */
+    .card-stripe {
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent), #f07840);
+    }
+    .card-last .card-stripe { background: linear-gradient(90deg, #7060f0, #e060c0); }
+
+    .card-body { padding: 36px 40px 32px; }
+
+    .step-label {
+      font-family: 'Syne', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card-last .step-label { color: #b0a0ff; }
+
+    .card-body h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+
+    .card-body p {
+      color: #b8b8d0;
+      line-height: 1.8;
+      font-size: .98rem;
+      margin-bottom: 16px;
+    }
+
+    /* ── PHOTO PLACEHOLDER ── */
+    .photo-slot {
+      width: 100%;
+      border-radius: 12px;
+      border: 2px dashed var(--border);
+      background: rgba(255,255,255,.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 24px 0;
+      transition: border-color .2s;
+      cursor: pointer;
+    }
+    .photo-slot:hover { border-color: var(--accent); }
+    .photo-slot.tall  { height: 260px; }
+    .photo-slot.medium { height: 200px; }
+    .photo-slot.short  { height: 150px; }
+    .photo-slot svg { opacity: .35; }
+    .photo-slot .slot-label {
+      font-family: 'Syne', sans-serif;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .photo-slot .slot-hint {
+      font-size: .75rem;
+      color: #55556a;
+    }
+    .photo-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    /* ── CODE BLOCK ── */
+    .code-block {
+      background: #0a0a12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin: 22px 0;
+      overflow-x: auto;
+      position: relative;
+    }
+    .code-block::before {
+      content: 'CÓDIGO';
+      position: absolute;
+      top: 10px; right: 14px;
+      font-family: 'Syne', sans-serif;
+      font-size: .65rem;
+      letter-spacing: .15em;
+      color: var(--muted);
+    }
+    .code-block pre {
+      font-family: 'Courier New', monospace;
+      font-size: .88rem;
+      line-height: 1.7;
+      color: #c8c8e8;
+      white-space: pre;
+    }
+    .c-tag   { color: #f07070; }
+    .c-attr  { color: #f0c060; }
+    .c-val   { color: #70d0a0; }
+    .c-str   { color: #70c0f0; }
+    .c-com   { color: #666680; font-style: italic; }
+    .c-kw    { color: #c080ff; }
+    .c-prop  { color: #f0a060; }
+
+    /* ── TIP BOX ── */
+    .tip {
+      display: flex;
+      gap: 14px;
+      background: rgba(240,192,64,.07);
+      border: 1px solid rgba(240,192,64,.2);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+    .tip-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      line-height: 1.5;
+    }
+    .tip p { margin: 0; color: #c8b870; font-size: .92rem; }
+
+    .info-box {
+      background: rgba(80,208,144,.07);
+      border: 1px solid rgba(80,208,144,.2);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+    .info-box p { margin: 0; color: #78d8a0; font-size: .92rem; }
+
+    /* ── CODE EXPLAINER CARDS ── */
+    .explain-grid {
+      display: grid;
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .explain-card {
+      background: #0c0c18;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .explain-tag {
+      font-family: 'Courier New', monospace;
+      font-size: .9rem;
+      background: rgba(240,96,96,.12);
+      border: 1px solid rgba(240,96,96,.25);
+      color: #f07070;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .explain-tag.css-tag {
+      background: rgba(112,192,240,.1);
+      border-color: rgba(112,192,240,.25);
+      color: #70c0f0;
+    }
+    .explain-tag.js-tag {
+      background: rgba(240,192,64,.1);
+      border-color: rgba(240,192,64,.25);
+      color: var(--accent);
+    }
+    .explain-desc h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .explain-desc p { font-size: .88rem; color: var(--muted); line-height: 1.6; margin: 0; }
+
+    /* ── NAV BUTTONS ── */
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 36px;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      padding: 13px 28px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all .2s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+    }
+    .btn-primary:hover { background: #f5cc55; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,192,64,.3); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); color: var(--text); }
+
+    .btn-finish {
+      background: linear-gradient(135deg, #7060f0, #e060c0);
+      color: #fff;
+    }
+    .btn-finish:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(112,96,240,.4); }
+
+    .btn:disabled { opacity: .3; cursor: default; transform: none !important; box-shadow: none !important; }
+
+    /* ── COMPLETION SCREEN ── */
+    #completion {
+      display: none;
+      text-align: center;
+      padding: 60px 20px 100px;
+      animation: fadeUp .5s ease forwards;
+    }
+    .confetti-emoji { font-size: 4rem; margin-bottom: 20px; }
+    #completion h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    #completion p { color: var(--muted); max-width: 440px; margin: 0 auto 30px; line-height: 1.7; }
+    .restart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      padding: 12px 26px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .restart-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* responsive */
+    @media (max-width: 580px) {
+      .card-body { padding: 24px 22px 22px; }
+      .photo-row { grid-template-columns: 1fr; }
+      .nav-row { flex-direction: column-reverse; }
+      .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Tutorial para principiantes</div>
+  <h1>Crea tu primera<br/><span>página web</span> 🌐</h1>
+  <p>Aprende paso a paso cómo hacer una página web con botones de navegación. Sin experiencia necesaria.</p>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-wrap" id="progressWrap">
+  <div class="progress-meta">
+    <span>Progreso del tutorial</span>
+    <span id="progressLabel">Paso 1 de 6</span>
+  </div>
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progressFill" style="width:16.6%"></div>
+  </div>
+</div>
+
+<!-- DOTS -->
+<div class="step-dots" id="dotsContainer"></div>
+
+<!-- STEPS -->
+<div class="step-stage" id="stageMain">
+
+  <!-- ═══════ PASO 1 ═══════ -->
+  <div class="step-card active" data-step="1">
+    <div class="card-inner">
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="step-label">Paso 1 — El Inicio</div>
+        <h2>¿Qué es una página web y cómo se crea?</h2>
+        <p>Una <strong>página web</strong> es un documento que se ve en el navegador (como Chrome o Firefox). Para crearla, usamos un lenguaje llamado <strong>HTML</strong>, que es como el esqueleto de la página.</p>
+        <p>Todo archivo HTML empieza de la misma forma. Piensa en estas líneas como las "reglas de inicio" que el navegador necesita leer antes de mostrar tu contenido.</p>
+
+        <img src="foto1.png" alt="Editor y navegador" style="width:100%;border-radius:12px;margin:24px 0;display:block;"/>
+
+        <div class="code-block">
+          <pre><span class="c-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="c-tag">&lt;html</span> <span class="c-attr">lang</span>=<span class="c-val">"es"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;head&gt;</span>
+  <span class="c-tag">&lt;meta</span> <span class="c-attr">charset</span>=<span class="c-val">"UTF-8"</span><span class="c-tag">/&gt;</span>
+  <span class="c-tag">&lt;title&gt;</span>Mi Primera Página<span class="c-tag">&lt;/title&gt;</span>
+<span class="c-tag">&lt;/head&gt;</span>
+<span class="c-tag">&lt;body&gt;</span>
+  <span class="c-com">&lt;!-- Aquí va tu contenido --&gt;</span>
+<span class="c-tag">&lt;/body&gt;</span>
+<span class="c-tag">&lt;/html&gt;</span></pre>
+        </div>
+
+        <div class="tip">
+          <span class="tip-icon">💡</span>
+          <p><strong>¿Cómo crear el archivo?</strong> Abre el Bloc de Notas (Windows) o TextEdit (Mac), pega el código de arriba, y guárdalo como <code>index.html</code>. ¡Así de simple!</p>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" disabled>← Anterior</button>
+          <button class="btn btn-primary" onclick="nextStep()">Siguiente paso →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ PASO 2 ═══════ -->
+  <div class="step-card" data-step="2">
+    <div class="card-inner">
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="step-label">Paso 2 — El Contenido</div>
+        <h2>Añadir texto a tu página</h2>
+        <p>Ahora que tenemos el esqueleto, vamos a agregar texto. En HTML usamos <strong>etiquetas</strong> para decirle al navegador qué tipo de texto es cada cosa.</p>
+        <p>Las etiquetas más importantes para texto son los <strong>títulos</strong> (h1 hasta h6) y los <strong>párrafos</strong> (p). Cada etiqueta tiene una de apertura y una de cierre.</p>
+
+        <img src="foto2.png" alt="Títulos h1 h2 y párrafo" style="width:100%;border-radius:12px;margin:24px 0;display:block;"/>
+
+        <div class="code-block">
+          <pre><span class="c-tag">&lt;body&gt;</span>
+
+  <span class="c-com">&lt;!-- Título principal (el más grande) --&gt;</span>
+  <span class="c-tag">&lt;h1&gt;</span>¡Hola Mundo! Soy mi primera página<span class="c-tag">&lt;/h1&gt;</span>
+
+  <span class="c-com">&lt;!-- Subtítulo --&gt;</span>
+  <span class="c-tag">&lt;h2&gt;</span>Este es un subtítulo<span class="c-tag">&lt;/h2&gt;</span>
+
+  <span class="c-com">&lt;!-- Párrafo de texto normal --&gt;</span>
+  <span class="c-tag">&lt;p&gt;</span>Aquí puedes escribir lo que quieras. Este es
+  un párrafo de texto normal.<span class="c-tag">&lt;/p&gt;</span>
+
+<span class="c-tag">&lt;/body&gt;</span></pre>
+        </div>
+
+        <div class="tip">
+          <span class="tip-icon">🔢</span>
+          <p><strong>Truco:</strong> h1 es el título más grande, h2 es más pequeño, h3 más pequeño aún... hasta h6 que es el más pequeño. Usa h1 solo una vez por página, como el título principal.</p>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+          <button class="btn btn-primary" onclick="nextStep()">Siguiente paso →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ PASO 3 ═══════ -->
+  <div class="step-card" data-step="3">
+    <div class="card-inner">
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="step-label">Paso 3 — Los Botones</div>
+        <h2>Crear botones en tu página</h2>
+        <p>¡Ahora la parte divertida! Los <strong>botones</strong> son elementos que el usuario puede hacer clic. Se crean con la etiqueta <code>&lt;button&gt;</code>.</p>
+        <p>Para que los botones <em>hagan algo</em> cuando alguien los presione, usamos el atributo <strong>onclick</strong>. Ahí le decimos qué función de JavaScript debe ejecutar.</p>
+
+        <div class="photo-row">
+          <img src="foto3.png" alt="Botón sin CSS" style="width:100%;border-radius:12px;display:block;"/>
+          <img src="foto4.png" alt="Botón con CSS" style="width:100%;border-radius:12px;display:block;"/>
+        </div>
+
+        <div class="code-block">
+          <pre><span class="c-tag">&lt;body&gt;</span>
+
+  <span class="c-tag">&lt;h1&gt;</span>Mi Tutorial<span class="c-tag">&lt;/h1&gt;</span>
+  <span class="c-tag">&lt;p&gt;</span>Texto del paso actual...<span class="c-tag">&lt;/p&gt;</span>
+
+  <span class="c-com">&lt;!-- Botón que llama a la función "siguientePaso" --&gt;</span>
+  <span class="c-tag">&lt;button</span> <span class="c-attr">onclick</span>=<span class="c-val">"siguientePaso()"</span><span class="c-tag">&gt;</span>
+    Siguiente →
+  <span class="c-tag">&lt;/button&gt;</span>
+
+  <span class="c-com">&lt;!-- Botón para volver atrás --&gt;</span>
+  <span class="c-tag">&lt;button</span> <span class="c-attr">onclick</span>=<span class="c-val">"anteriorPaso()"</span><span class="c-tag">&gt;</span>
+    ← Anterior
+  <span class="c-tag">&lt;/button&gt;</span>
+
+<span class="c-tag">&lt;/body&gt;</span></pre>
+        </div>
+
+        <div class="info-box">
+          <p>✅ <strong>Importante:</strong> El texto entre <code>&lt;button&gt;</code> y <code>&lt;/button&gt;</code> es lo que aparece escrito en el botón. ¡Puedes cambiarlo por lo que quieras!</p>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+          <button class="btn btn-primary" onclick="nextStep()">Siguiente paso →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ PASO 4 ═══════ -->
+  <div class="step-card" data-step="4">
+    <div class="card-inner">
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="step-label">Paso 4 — El Estilo</div>
+        <h2>Darle color y estilo con CSS</h2>
+        <p>Con solo HTML, tu página se ve aburrida. Aquí entra el <strong>CSS</strong>: el lenguaje del diseño. Con CSS puedes cambiar colores, tamaños, fuentes, posiciones de todo.</p>
+        <p>El CSS lo escribimos dentro de la etiqueta <code>&lt;style&gt;</code> que va en el <code>&lt;head&gt;</code>. Funciona como decirle a cada elemento "oye, ponte así de bonito".</p>
+
+        <img src="foto5.png" alt="Antes y después CSS" style="width:100%;border-radius:12px;margin:24px 0;display:block;"/>
+
+        <div class="code-block">
+          <pre><span class="c-tag">&lt;head&gt;</span>
+  <span class="c-tag">&lt;style&gt;</span>
+
+    <span class="c-com">/* Todo el cuerpo de la página */</span>
+    <span class="c-prop">body</span> {
+      background-color: <span class="c-str">#f0f0f0</span>;
+      font-family: <span class="c-str">Arial, sans-serif</span>;
+      padding: <span class="c-str">30px</span>;
+    }
+
+    <span class="c-com">/* El botón "Siguiente" */</span>
+    <span class="c-prop">button</span> {
+      background-color: <span class="c-str">#007bff</span>;
+      color: <span class="c-str">white</span>;
+      padding: <span class="c-str">12px 24px</span>;
+      border: <span class="c-str">none</span>;
+      border-radius: <span class="c-str">8px</span>;
+      cursor: <span class="c-str">pointer</span>;
+      font-size: <span class="c-str">16px</span>;
+    }
+
+    <span class="c-com">/* Efecto al pasar el mouse encima */</span>
+    <span class="c-prop">button:hover</span> {
+      background-color: <span class="c-str">#0056b3</span>;
+    }
+
+  <span class="c-tag">&lt;/style&gt;</span>
+<span class="c-tag">&lt;/head&gt;</span></pre>
+        </div>
+
+        <div class="tip">
+          <span class="tip-icon">🎨</span>
+          <p><strong>Los colores en CSS</strong> se escriben en formato <em>hexadecimal</em> (#007bff) o como nombre en inglés (blue, red, green). Puedes buscar en Google "color picker" para elegir el color que quieras y copiar su código.</p>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+          <button class="btn btn-primary" onclick="nextStep()">Siguiente paso →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ PASO 5 ═══════ -->
+  <div class="step-card" data-step="5">
+    <div class="card-inner">
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="step-label">Paso 5 — La Lógica</div>
+        <h2>Hacer que los pasos funcionen con JavaScript</h2>
+        <p><strong>JavaScript</strong> es el cerebro de tu página. Con él le dices al navegador qué hacer cuando alguien hace clic. Es lo que hace que los botones realmente cambien el contenido.</p>
+        <p>El truco para hacer un tutorial por pasos es <em>mostrar y ocultar</em> secciones. Usamos <code>display: none</code> para ocultar y <code>display: block</code> para mostrar.</p>
+
+        <img src="foto6.png" alt="Pasos en acción" style="width:100%;border-radius:12px;margin:24px 0;display:block;"/>
+
+        <div class="code-block">
+          <pre><span class="c-tag">&lt;script&gt;</span>
+
+  <span class="c-com">// Variable que guarda en qué paso estamos</span>
+  <span class="c-kw">let</span> pasoActual = <span class="c-str">1</span>;
+  <span class="c-kw">const</span> totalPasos = <span class="c-str">3</span>;
+
+  <span class="c-kw">function</span> mostrarPaso(numero) {
+
+    <span class="c-com">// Ocultar TODOS los pasos</span>
+    <span class="c-kw">for</span> (<span class="c-kw">let</span> i = 1; i &lt;= totalPasos; i++) {
+      document.getElementById(<span class="c-str">"paso"</span> + i).style.display = <span class="c-str">"none"</span>;
+    }
+
+    <span class="c-com">// Mostrar solo el paso que queremos</span>
+    document.getElementById(<span class="c-str">"paso"</span> + numero).style.display = <span class="c-str">"block"</span>;
+    pasoActual = numero;
+  }
+
+  <span class="c-kw">function</span> siguientePaso() {
+    <span class="c-kw">if</span> (pasoActual &lt; totalPasos) {
+      mostrarPaso(pasoActual + 1);
+    }
+  }
+
+  <span class="c-kw">function</span> anteriorPaso() {
+    <span class="c-kw">if</span> (pasoActual &gt; 1) {
+      mostrarPaso(pasoActual - 1);
+    }
+  }
+
+<span class="c-tag">&lt;/script&gt;</span></pre>
+        </div>
+
+        <div class="info-box">
+          <p>✅ Así es exactamente como funciona <strong>esta misma página</strong> que estás viendo. Los botones de "Siguiente" y "Anterior" usan este mismo principio.</p>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+          <button class="btn btn-primary" onclick="nextStep()">Siguiente paso →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ PASO 6 ═══════ -->
+  <div class="step-card" data-step="6">
+    <div class="card-inner">
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="step-label">Paso 6 — Todo Junto</div>
+        <h2>Juntando todas las piezas</h2>
+        <p>¡Ya tienes todos los ingredientes! Ahora veamos cómo combinarlos en un solo archivo para crear un tutorial completo con pasos y botones navegables.</p>
+        <p>Abajo está el código completo de una página de tutorial simple con 3 pasos. Cópialo, pégalo en tu editor y ábrelo en el navegador.</p>
+
+        <div class="photo-row">
+          <img src="foto7.png" alt="Código en el editor" style="width:100%;border-radius:12px;display:block;"/>
+          <img src="foto8.png" alt="Resultado en navegador" style="width:100%;border-radius:12px;display:block;"/>
+        </div>
+
+        <div class="code-block">
+          <pre><span class="c-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="c-tag">&lt;html</span> <span class="c-attr">lang</span>=<span class="c-val">"es"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;head&gt;</span>
+  <span class="c-tag">&lt;meta</span> <span class="c-attr">charset</span>=<span class="c-val">"UTF-8"</span><span class="c-tag">/&gt;</span>
+  <span class="c-tag">&lt;title&gt;</span>Mi Tutorial<span class="c-tag">&lt;/title&gt;</span>
+  <span class="c-tag">&lt;style&gt;</span>
+    <span class="c-prop">.paso</span> { display: none; padding: 20px; }
+    <span class="c-prop">.paso.activo</span> { display: block; }
+    <span class="c-prop">button</span> { padding: 10px 20px; margin: 5px;
+              background: #007bff; color: white;
+              border: none; border-radius: 6px; cursor: pointer; }
+  <span class="c-tag">&lt;/style&gt;</span>
+<span class="c-tag">&lt;/head&gt;</span>
+<span class="c-tag">&lt;body&gt;</span>
+
+  <span class="c-tag">&lt;div</span> <span class="c-attr">id</span>=<span class="c-val">"paso1"</span> <span class="c-attr">class</span>=<span class="c-val">"paso activo"</span><span class="c-tag">&gt;</span>
+    <span class="c-tag">&lt;h2&gt;</span>Paso 1: Bienvenido<span class="c-tag">&lt;/h2&gt;</span>
+    <span class="c-tag">&lt;p&gt;</span>Este es el primer paso.<span class="c-tag">&lt;/p&gt;</span>
+    <span class="c-tag">&lt;button</span> <span class="c-attr">onclick</span>=<span class="c-val">"ir(2)"</span><span class="c-tag">&gt;</span>Siguiente →<span class="c-tag">&lt;/button&gt;</span>
+  <span class="c-tag">&lt;/div&gt;</span>
+
+  <span class="c-tag">&lt;div</span> <span class="c-attr">id</span>=<span class="c-val">"paso2"</span> <span class="c-attr">class</span>=<span class="c-val">"paso"</span><span class="c-tag">&gt;</span>
+    <span class="c-tag">&lt;h2&gt;</span>Paso 2: El Contenido<span class="c-tag">&lt;/h2&gt;</span>
+    <span class="c-tag">&lt;p&gt;</span>Este es el segundo paso.<span class="c-tag">&lt;/p&gt;</span>
+    <span class="c-tag">&lt;button</span> <span class="c-attr">onclick</span>=<span class="c-val">"ir(1)"</span><span class="c-tag">&gt;</span>← Anterior<span class="c-tag">&lt;/button&gt;</span>
+    <span class="c-tag">&lt;button</span> <span class="c-attr">onclick</span>=<span class="c-val">"ir(3)"</span><span class="c-tag">&gt;</span>Siguiente →<span class="c-tag">&lt;/button&gt;</span>
+  <span class="c-tag">&lt;/div&gt;</span>
+
+  <span class="c-tag">&lt;div</span> <span class="c-attr">id</span>=<span class="c-val">"paso3"</span> <span class="c-attr">class</span>=<span class="c-val">"paso"</span><span class="c-tag">&gt;</span>
+    <span class="c-tag">&lt;h2&gt;</span>Paso 3: ¡Terminaste!<span class="c-tag">&lt;/h2&gt;</span>
+    <span class="c-tag">&lt;p&gt;</span>¡Lo lograste! 🎉<span class="c-tag">&lt;/p&gt;</span>
+    <span class="c-tag">&lt;button</span> <span class="c-attr">onclick</span>=<span class="c-val">"ir(2)"</span><span class="c-tag">&gt;</span>← Anterior<span class="c-tag">&lt;/button&gt;</span>
+  <span class="c-tag">&lt;/div&gt;</span>
+
+  <span class="c-tag">&lt;script&gt;</span>
+    <span class="c-kw">function</span> ir(n) {
+      document.querySelectorAll(<span class="c-str">".paso"</span>).forEach(p =&gt; {
+        p.classList.remove(<span class="c-str">"activo"</span>);
+      });
+      document.getElementById(<span class="c-str">"paso"</span> + n).classList.add(<span class="c-str">"activo"</span>);
+    }
+  <span class="c-tag">&lt;/script&gt;</span>
+
+<span class="c-tag">&lt;/body&gt;</span>
+<span class="c-tag">&lt;/html&gt;</span></pre>
+        </div>
+
+        <div class="tip">
+          <span class="tip-icon">🚀</span>
+          <p>¡Guarda el archivo como <strong>tutorial.html</strong> y ábrelo haciendo doble clic! Verás tu tutorial funcionando al instante, sin necesidad de internet.</p>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+          <button class="btn btn-finish" onclick="nextStep()">Ver explicación del código →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ PASO EXTRA — Explicación de Códigos ═══════ -->
+  <div class="step-card" data-step="7">
+    <div class="card-inner card-last">
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="step-label" style="color:#b0a0ff">✨ Paso Extra — El Diccionario</div>
+        <h2>¿Qué hace cada parte del código?</h2>
+        <p>Aquí tienes una explicación clara de cada elemento que usamos a lo largo del tutorial. Úsalo como referencia cuando tengas dudas.</p>
+
+        <img src="foto9.png" alt="Estructura HTML" style="width:100%;border-radius:12px;margin:24px 0;display:block;"/>
+
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;color:var(--accent);margin:28px 0 12px;letter-spacing:.08em;text-transform:uppercase;">🏷️ Etiquetas HTML</h3>
+
+        <div class="explain-grid">
+          <div class="explain-card">
+            <span class="explain-tag">&lt;!DOCTYPE html&gt;</span>
+            <div class="explain-desc">
+              <h4>Declaración del tipo de documento</h4>
+              <p>Le dice al navegador "oye, lo que sigue es HTML moderno". Siempre debe ser la primera línea. Sin esto, algunos navegadores antiguos pueden leer mal la página.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag">&lt;html lang="es"&gt;</span>
+            <div class="explain-desc">
+              <h4>Contenedor raíz de la página</h4>
+              <p>Todo el contenido de tu web vive dentro de esta etiqueta. El atributo <code>lang="es"</code> indica que la página está en español, lo cual ayuda a los lectores de pantalla y motores de búsqueda.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag">&lt;head&gt;</span>
+            <div class="explain-desc">
+              <h4>La cabeza invisible de la página</h4>
+              <p>Lo que va aquí NO se ve en la pantalla. Aquí pones el título de la pestaña, los estilos CSS, y configuraciones técnicas. Es como el "backstage" de tu página.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag">&lt;title&gt;</span>
+            <div class="explain-desc">
+              <h4>Título de la pestaña del navegador</h4>
+              <p>Es el texto que aparece en la pestaña del navegador cuando abres la página. También es lo que Google muestra como nombre de tu web en los resultados de búsqueda.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag">&lt;body&gt;</span>
+            <div class="explain-desc">
+              <h4>El cuerpo visible de la página</h4>
+              <p>Todo lo que el usuario puede ver en pantalla va dentro de <code>&lt;body&gt;</code>. Textos, botones, imágenes, formularios... todo aquí.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag">&lt;h1&gt; ... &lt;h6&gt;</span>
+            <div class="explain-desc">
+              <h4>Títulos y subtítulos</h4>
+              <p>Son los encabezados de tu contenido. h1 es el más grande e importante (úsalo solo 1 vez), y va bajando hasta h6, el más pequeño. Sirven para organizar la información.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag">&lt;p&gt;</span>
+            <div class="explain-desc">
+              <h4>Párrafo de texto</h4>
+              <p>Sirve para escribir bloques de texto normal. El navegador agrega automáticamente un espacio arriba y abajo para separarlo del resto del contenido.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag">&lt;button onclick="..."&gt;</span>
+            <div class="explain-desc">
+              <h4>Botón interactivo</h4>
+              <p>Crea un botón que el usuario puede presionar. El atributo <code>onclick</code> es la instrucción de qué función JavaScript ejecutar cuando alguien hace clic en él.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag">&lt;div id="..."&gt;</span>
+            <div class="explain-desc">
+              <h4>Contenedor genérico</h4>
+              <p>Es como una caja invisible que agrupa elementos. El atributo <code>id</code> le da un nombre único para que JavaScript pueda encontrarlo y manipularlo.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;color:#70c0f0;margin:28px 0 12px;letter-spacing:.08em;text-transform:uppercase;">🎨 Propiedades CSS Usadas</h3>
+
+        <div class="explain-grid">
+          <div class="explain-card">
+            <span class="explain-tag css-tag">display: none / block</span>
+            <div class="explain-desc">
+              <h4>Mostrar u ocultar elementos</h4>
+              <p><code>none</code> hace invisible el elemento (como si no existiera). <code>block</code> lo hace visible ocupando toda la línea. Esta combinación es el truco para cambiar de paso.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag css-tag">background-color</span>
+            <div class="explain-desc">
+              <h4>Color de fondo</h4>
+              <p>Cambia el color de fondo de un elemento. Acepta nombres en inglés (blue, red) o códigos hexadecimales (#007bff). Puedes usarlo en botones, fondos de página, tarjetas, etc.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag css-tag">padding</span>
+            <div class="explain-desc">
+              <h4>Espacio interior</h4>
+              <p>Es el espacio entre el borde de un elemento y su contenido interior. <code>padding: 10px 20px</code> significa 10px arriba/abajo y 20px a los lados. Hace que los botones no queden apretados.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag css-tag">border-radius</span>
+            <div class="explain-desc">
+              <h4>Bordes redondeados</h4>
+              <p>Redondea las esquinas de un elemento. Con un valor pequeño (6px) se ve un poco redondeado. Con 999px queda completamente circular (como una "píldora"). Ideal para botones modernos.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag css-tag">cursor: pointer</span>
+            <div class="explain-desc">
+              <h4>Cursor de manita</h4>
+              <p>Cuando el usuario pasa el mouse sobre el elemento, el cursor cambia a una manita (🖱️). Sirve para indicar visualmente que algo es clickeable. Ponlo siempre en los botones.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag css-tag">button:hover</span>
+            <div class="explain-desc">
+              <h4>Estilo al pasar el mouse</h4>
+              <p>Los dos puntos <code>:</code> seguidos de <code>hover</code> es una "pseudo-clase". Permite aplicar estilos diferentes cuando el usuario pasa el mouse por encima del elemento, sin necesitar JavaScript.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;color:var(--accent);margin:28px 0 12px;letter-spacing:.08em;text-transform:uppercase;">⚡ Funciones JavaScript</h3>
+
+        <div class="explain-grid">
+          <div class="explain-card">
+            <span class="explain-tag js-tag">let / const</span>
+            <div class="explain-desc">
+              <h4>Crear variables</h4>
+              <p>Las variables guardan información que puede cambiar (<code>let</code>) o que nunca cambia (<code>const</code>). Por ejemplo, <code>let pasoActual = 1</code> guarda en qué paso estamos y se actualiza con cada clic.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag js-tag">function nombre() { }</span>
+            <div class="explain-desc">
+              <h4>Definir una función</h4>
+              <p>Una función es un bloque de instrucciones con un nombre. Cuando el botón llama a <code>siguientePaso()</code>, JavaScript ejecuta todas las líneas que están dentro de esa función.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag js-tag">document.getElementById()</span>
+            <div class="explain-desc">
+              <h4>Encontrar un elemento HTML</h4>
+              <p>Busca en la página un elemento que tenga ese <code>id</code>. Es como decir "JavaScript, búscame la caja que se llama 'paso2'". Una vez encontrada, puedes modificarla.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag js-tag">.style.display</span>
+            <div class="explain-desc">
+              <h4>Cambiar el estilo desde JavaScript</h4>
+              <p>Permite cambiar cualquier propiedad CSS de un elemento dinámicamente. Con <code>.style.display = "none"</code> ocultamos el elemento; con <code>"block"</code> lo mostramos. Esto es la magia del tutorial por pasos.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag js-tag">.classList.add() / .remove()</span>
+            <div class="explain-desc">
+              <h4>Añadir o quitar clases CSS</h4>
+              <p>Una forma más elegante de cambiar estilos. En vez de cambiar el CSS directamente, añadimos o quitamos una clase (por ejemplo "activo") que ya tiene el estilo definido en el CSS.</p>
+            </div>
+          </div>
+          <div class="explain-card">
+            <span class="explain-tag js-tag">querySelectorAll()</span>
+            <div class="explain-desc">
+              <h4>Seleccionar varios elementos a la vez</h4>
+              <p>A diferencia de <code>getElementById</code> que encuentra uno solo, <code>querySelectorAll(".paso")</code> devuelve TODOS los elementos con la clase "paso". Luego podemos recorrerlos con <code>.forEach()</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <img src="foto10.png" alt="Resumen HTML CSS JS" style="width:100%;border-radius:12px;margin-top:30px;display:block;"/>
+
+        <div class="info-box" style="margin-top:24px">
+          <p>🎓 <strong>¡Recuerda!</strong> HTML = estructura y contenido · CSS = diseño y colores · JavaScript = comportamiento e interactividad. Juntos forman el trío fundamental de toda página web.</p>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="prevStep()">← Volver al paso 6</button>
+          <button class="btn btn-finish" onclick="nextStep()">Ver Datos del código →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ PASO 8 — DATO ═══════ -->
+  <div class="step-card" data-step="8">
+    <div class="card-inner card-last">
+      <div class="card-stripe" style="background:linear-gradient(90deg,#20c090,#20a0d0)"></div>
+      <div class="card-body">
+        <div class="step-label" style="color:#20d0a0">💡 Dato — Referencia Rápida</div>
+        <h2>Cada código con su función, al lado</h2>
+        <p>Aquí tienes una tabla de consulta rápida. A la izquierda el código exacto, a la derecha qué hace. Úsala como referencia cada vez que tengas dudas.</p>
+
+        <style>
+          .dato-table { width:100%; border-collapse:collapse; margin:24px 0; }
+          .dato-table thead tr { background:#0a0a12; }
+          .dato-table thead th { padding:12px 16px; text-align:left; font-family:'Syne',sans-serif; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:#7878a0; border-bottom:2px solid #2a2a3a; }
+          .dato-table tbody tr { border-bottom:1px solid #2a2a3a; transition:background .15s; }
+          .dato-table tbody tr:hover { background:rgba(255,255,255,.03); }
+          .dato-table td { padding:12px 16px; vertical-align:top; font-size:.9rem; line-height:1.6; }
+          .dato-table td:first-child { width:44%; }
+          .dato-code { font-family:'Courier New',monospace; background:#0a0a12; border:1px solid #2a2a3a; border-radius:6px; padding:5px 10px; font-size:.82rem; display:inline-block; }
+          .dato-section { font-family:'Syne',sans-serif; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; padding:10px 16px; background:#0c0c18; color:#7878a0; border-bottom:1px solid #2a2a3a; }
+          .tag-html  { color:#e06060; }
+          .tag-css   { color:#70c0f0; }
+          .tag-js    { color:#f0c040; }
+          .tag-desc  { color:#b8b8d0; }
+        </style>
+
+        <table class="dato-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>¿Qué hace exactamente?</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr><td colspan="2" class="dato-section">🏷️ HTML — Estructura</td></tr>
+
+            <tr>
+              <td><span class="dato-code tag-html">&lt;!DOCTYPE html&gt;</span></td>
+              <td class="tag-desc">Le avisa al navegador que el archivo usa HTML moderno. Siempre va en la primera línea, antes de todo.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-html">&lt;html lang="es"&gt;</span></td>
+              <td class="tag-desc">Es la caja que envuelve TODO el contenido de la página. <code>lang="es"</code> le dice que el idioma es español.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-html">&lt;head&gt; ... &lt;/head&gt;</span></td>
+              <td class="tag-desc">Zona invisible para el usuario. Aquí van el título de la pestaña, el CSS y la configuración técnica.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-html">&lt;meta charset="UTF-8"/&gt;</span></td>
+              <td class="tag-desc">Permite usar tildes, ñ y caracteres especiales sin que salgan símbolos raros.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-html">&lt;title&gt;...&lt;/title&gt;</span></td>
+              <td class="tag-desc">El texto que aparece en la pestaña del navegador cuando abres la página.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-html">&lt;body&gt; ... &lt;/body&gt;</span></td>
+              <td class="tag-desc">Todo lo que el usuario puede VER en la pantalla va dentro de aquí: textos, botones, imágenes.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-html">&lt;h1&gt; al &lt;h6&gt;</span></td>
+              <td class="tag-desc">Títulos. h1 es el más grande (úsalo solo una vez). Cada número hace el título más pequeño.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-html">&lt;p&gt; ... &lt;/p&gt;</span></td>
+              <td class="tag-desc">Párrafo de texto normal. El navegador agrega espacio arriba y abajo automáticamente.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-html">&lt;div id="paso1"&gt;</span></td>
+              <td class="tag-desc">Caja invisible que agrupa elementos. El <code>id</code> le da un nombre único para que JavaScript pueda encontrarla.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-html">&lt;button onclick="ir(2)"&gt;</span></td>
+              <td class="tag-desc">Crea un botón. Cuando el usuario hace clic, ejecuta la función <code>ir(2)</code> de JavaScript.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-html">&lt;img src="foto.png"/&gt;</span></td>
+              <td class="tag-desc">Muestra una imagen. <code>src</code> indica el nombre del archivo. Debe estar en la misma carpeta que el HTML.</td>
+            </tr>
+
+            <tr><td colspan="2" class="dato-section">🎨 CSS — Diseño y estilo</td></tr>
+
+            <tr>
+              <td><span class="dato-code tag-css">background-color: #007bff</span></td>
+              <td class="tag-desc">Cambia el color de fondo. Acepta nombre en inglés (blue) o código hexadecimal (#007bff).</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-css">color: white</span></td>
+              <td class="tag-desc">Cambia el color del texto dentro del elemento.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-css">padding: 12px 24px</span></td>
+              <td class="tag-desc">Espacio interno. 12px arriba/abajo, 24px a los lados. Hace que el botón no quede apretado.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-css">margin: 0 auto</span></td>
+              <td class="tag-desc">Centra un elemento horizontalmente en la página. El <code>auto</code> reparte el espacio igual a ambos lados.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-css">border-radius: 8px</span></td>
+              <td class="tag-desc">Redondea las esquinas. A más número, más redondo. Con 999px queda completamente ovalado.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-css">border: none</span></td>
+              <td class="tag-desc">Elimina el borde del elemento. Útil para quitar el borde gris que tienen los botones por defecto.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-css">cursor: pointer</span></td>
+              <td class="tag-desc">El cursor cambia a una manita 🖱️ al pasar sobre el elemento, indicando que es clickeable.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-css">display: none</span></td>
+              <td class="tag-desc">Oculta el elemento completamente. Como si no existiera. JavaScript lo usa para cambiar de paso.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-css">display: block</span></td>
+              <td class="tag-desc">Hace visible el elemento ocupando toda la línea. Lo opuesto de <code>display:none</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-css">font-size: 16px</span></td>
+              <td class="tag-desc">Tamaño del texto. 16px es el tamaño normal de lectura. Puedes usar px, rem o em.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-css">button:hover { ... }</span></td>
+              <td class="tag-desc">Los estilos dentro se aplican SOLO cuando el mouse está encima del botón. Sin necesitar JavaScript.</td>
+            </tr>
+
+            <tr><td colspan="2" class="dato-section">⚡ JavaScript — Lógica e interactividad</td></tr>
+
+            <tr>
+              <td><span class="dato-code tag-js">let pasoActual = 1</span></td>
+              <td class="tag-desc">Crea una variable que guarda en qué paso estamos. <code>let</code> significa que su valor puede cambiar.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-js">const total = 3</span></td>
+              <td class="tag-desc">Variable que nunca cambia. <code>const</code> se usa para valores fijos como el total de pasos.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-js">function ir(n) { }</span></td>
+              <td class="tag-desc">Define una función llamada <code>ir</code>. Cuando un botón la llama, ejecuta todo el código dentro de las llaves.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-js">document.getElementById("paso1")</span></td>
+              <td class="tag-desc">Busca en la página el elemento que tenga <code>id="paso1"</code> y lo devuelve para que puedas modificarlo.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-js">.style.display = "none"</span></td>
+              <td class="tag-desc">Cambia el CSS del elemento desde JavaScript. Aquí lo oculta. También puede ser <code>"block"</code> para mostrarlo.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-js">.classList.add("activo")</span></td>
+              <td class="tag-desc">Añade la clase CSS <code>activo</code> al elemento. Más limpio que cambiar el estilo directamente.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-js">.classList.remove("activo")</span></td>
+              <td class="tag-desc">Quita la clase CSS <code>activo</code> del elemento. Se usa para ocultar el paso anterior.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-js">querySelectorAll(".paso")</span></td>
+              <td class="tag-desc">Selecciona TODOS los elementos que tengan la clase <code>paso</code>, no solo uno. Devuelve una lista.</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-js">.forEach(p => { })</span></td>
+              <td class="tag-desc">Recorre cada elemento de la lista y ejecuta el código dentro. Es el "para cada uno, haz esto".</td>
+            </tr>
+            <tr>
+              <td><span class="dato-code tag-js">if (n &lt; total) { }</span></td>
+              <td class="tag-desc">Condición: solo ejecuta el código si <code>n</code> es menor que <code>total</code>. Evita ir más allá del último paso.</td>
+            </tr>
+
+          </tbody>
+        </table>
+
+        <div class="info-box">
+          <p>📌 <strong>Tip:</strong> Guarda esta página en favoritos o imprime esta tabla. Es tu hoja de trucos para cuando estés creando tu propia página y no recuerdes algún código.</p>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="prevStep()">← Volver al Extra</button>
+          <button class="btn btn-finish" onclick="showCompletion()">🎉 ¡Terminé el tutorial!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- COMPLETION SCREEN -->
+<div id="completion">
+  <div class="confetti-emoji">🎉</div>
+  <h2>¡Lo lograste!</h2>
+  <p>Has completado el tutorial completo. Ahora ya sabes cómo funciona una página web con navegación por pasos. ¡Es hora de crear la tuya!</p>
+  <button class="restart-btn" onclick="restart()">↩ Empezar de nuevo</button>
+</div>
+
+<script>
+  const TOTAL = 8;
+  let current = 1;
+
+  const dots = document.getElementById('dotsContainer');
+  const fill  = document.getElementById('progressFill');
+  const label = document.getElementById('progressLabel');
+
+  // Build dots
+  for (let i = 1; i <= TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 1 ? ' active' : '');
+    if (i === 7) d.textContent = '★';
+    else if (i === 8) d.textContent = '💡';
+    else d.textContent = i;
+    d.title = i === 7 ? 'Explicación de código' : i === 8 ? 'Dato — Referencia rápida' : 'Paso ' + i;
+    d.onclick = () => goTo(i);
+    dots.appendChild(d);
+  }
+
+  function updateUI() {
+    // Cards
+    document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
+    document.querySelector('[data-step="' + current + '"]').classList.add('active');
+
+    // Dots
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.remove('active', 'done');
+      if (i + 1 === current) d.classList.add('active');
+      else if (i + 1 < current) d.classList.add('done');
+    });
+
+    // Progress
+    const pct = (current / TOTAL) * 100;
+    fill.style.width = pct + '%';
+    if (current === 7) label.textContent = '★ Paso Extra';
+    else if (current === 8) label.textContent = '💡 Dato';
+    else label.textContent = 'Paso ' + current + ' de 6';
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goTo(n) {
+    current = n;
+    updateUI();
+  }
+
+  function nextStep() {
+    if (current < TOTAL) { current++; updateUI(); }
+  }
+
+  function prevStep() {
+    if (current > 1) { current--; updateUI(); }
+  }
+
+  function showCompletion() {
+    document.getElementById('stageMain').style.display = 'none';
+    document.getElementById('progressWrap').style.display = 'none';
+    document.getElementById('dotsContainer').style.display = 'none';
+    document.getElementById('completion').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function restart() {
+    current = 1;
+    document.getElementById('stageMain').style.display = 'block';
+    document.getElementById('progressWrap').style.display = 'block';
+    document.getElementById('dotsContainer').style.display = 'flex';
+    document.getElementById('completion').style.display = 'none';
+    updateUI();
+  }
+</script>
+</body>
+</html>
